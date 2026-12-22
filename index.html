@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101815">
+  <meta name="description" content="Traversez cinq périodes de la vie de Vincent van Gogh à travers ses tableaux, animés en temps réel.">
+  <title>Vincent — L’atelier du temps</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="scenes.js"></script>
+  <script defer src="effects.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="#" aria-label="Retour au début de la visite"><span class="mark">V.</span><span>Vincent<span class="brand-small">L’atelier du temps</span></span></a>
+    <div class="topnav">
+      <button id="toggle-map" class="quiet" type="button" aria-expanded="false">Itinéraire</button>
+      <button id="editor-button" class="quiet" type="button">Atelier</button>
+      <button id="full" class="outline" type="button" title="Plein écran">Plein écran</button>
+    </div>
+  </header>
+  <main>
+    <section class="experience" id="stage" aria-label="Tableau interactif">
+      <canvas id="canvas" role="img" aria-label="Reproduction animée de La Nuit étoilée sur le Rhône"></canvas>
+      <div class="vignette"></div>
+      <div id="hotspots" class="hotspots"></div>
+      <article class="story" id="story">
+        <p id="place" class="micro"></p>
+        <h1 id="title"></h1>
+        <div class="art-date" id="date"></div>
+        <p id="context" class="context"></p>
+        <button id="details" class="pill" aria-expanded="false">Explorer les détails <span aria-hidden="true">+</span></button>
+        <div id="detail-list" class="detail-list" hidden></div>
+      </article>
+      <div class="stage-actions">
+        <button id="contemplation" class="glass" aria-pressed="false">Contemplation</button>
+        <button id="original" class="glass" aria-pressed="false">Voir l’original</button>
+        <button id="motion" class="glass" aria-pressed="true">Animation active</button>
+        <button id="resetzoom" class="glass" hidden>Réinitialiser le zoom</button>
+      </div>
+      <div class="art-credit">
+        <span id="hint">Déplacez la souris · Explorez les points lumineux</span>
+        <a id="source" href="#" target="_blank" rel="noopener">Source de l’œuvre</a>
+      </div>
+      <div id="hotspot-detail" class="hotspot-detail" role="status" hidden>
+        <button id="close-hotspot" aria-label="Fermer">×</button>
+        <h2 id="hotspot-title"></h2>
+        <p id="hotspot-copy"></p>
+      </div>
+      <aside class="map-panel" id="map-panel" hidden>
+        <div class="panel-top"><div><p class="micro">1885–1890</p><h2>Les chemins de Vincent</h2></div><button id="close-map" class="x" aria-label="Fermer la carte">×</button></div>
+        <p class="muted">Cinq étapes de sa vie artistique.</p>
+        <div id="map" class="map" aria-label="Carte schématique des étapes entre les Pays-Bas et le sud de la France"><canvas id="map-canvas" aria-hidden="true"></canvas></div>
+        <small>Schéma géographique indicatif · Les points sont interactifs.</small>
+      </aside>
+    </section>
+    <section class="journey" aria-label="Chronologie des œuvres">
+      <div class="journey-top">
+        <div class="section-title"><h2 id="journey-title">Un voyage en cinq étapes</h2><span id="counter"></span></div>
+        <div class="journey-controls"><button id="prev" class="circle" aria-label="Étape précédente">‹</button><button id="autoplay" class="play" aria-pressed="false">Lecture du parcours</button><button id="next" class="circle" aria-label="Étape suivante">›</button></div>
+      </div>
+      <div class="timeline" id="timeline"></div>
+      <div class="timeline-progress"><div id="progress"></div></div>
+    </section>
+  </main>
+  <footer><span>Une expérience originale à partir de reproductions du domaine public.</span><a href="https://www.fondation-vincentvangogh-arles.org/biographie/vincent-van-gogh/" target="_blank" rel="noopener">Biographie de référence</a><button id="about-button" class="text-button">À propos &amp; sources</button></footer>
+  <dialog id="editor">
+    <form method="dialog" class="dialog-shell">
+      <div class="panel-top"><div><p class="micro">Configuration locale</p><h2>L’atelier de création</h2></div><button class="x" value="cancel" aria-label="Fermer">×</button></div>
+      <p class="muted">Modifiez le moteur de scènes sans toucher au code. Vos réglages restent dans ce navigateur ; exportez ou importez le JSON pour les partager.</p>
+      <div class="editor-controls">
+        <label>Intensité de l’animation <output id="intensity-label">60 %</output><input id="intensity" type="range" min="0" max="100" step="5"></label>
+        <label>Durée par étape <output id="duration-label">25 s</output><input id="duration" type="range" min="8" max="90" step="1"></label>
+      </div>
+      <label class="jsonlabel" for="scene-json">Données des scènes</label>
+      <textarea id="scene-json" spellcheck="false" aria-label="Configuration JSON des scènes"></textarea>
+      <div id="editor-feedback" role="status"></div>
+      <div class="editor-actions"><input type="file" id="import-file" accept=".json,application/json" hidden><button type="button" id="import-json" class="outline">Importer JSON</button><button type="button" id="download" class="outline">Exporter JSON</button><button type="button" id="restore" class="quiet">Valeurs initiales</button><button type="button" id="save" class="primary">Appliquer les modifications</button></div>
+    </form>
+  </dialog>
+  <dialog id="about"><form method="dialog" class="dialog-shell">
+    <div class="panel-top"><div><p class="micro">Les œuvres et l’expérience</p><h2>À propos</h2></div><button class="x" value="cancel" aria-label="Fermer">×</button></div>
+    <p>Cette maquette est une création indépendante de l’exposition de Metz. Les animations en temps réel altèrent légèrement l’image à des fins d’interprétation ; le bouton « Voir l’original » restaure la reproduction non animée.</p>
+    <h3>Reproductions et sources</h3><div id="all-sources"></div>
+    <p>Les reproductions indiquées comme domaine public par leur source sont utilisées ici. Les descriptions sont des textes originaux rédigés à partir des sources, et les effets visuels sont interprétatifs.</p>
+    <p>Navigation clavier : touches gauche/droite pour changer d’étape et Échap pour fermer un détail.</p>
+  </form></dialog>
+</body>
+</html>
