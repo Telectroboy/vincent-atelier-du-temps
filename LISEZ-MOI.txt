@@ -1,4 +1,4 @@
-VINCENT — L'ATELIER DU TEMPS — V2 : LES TABLEAUX VIVANTS
+VINCENT — L'ATELIER DU TEMPS — V3 : LES TABLEAUX VIVANTS
 Création indépendante, sans dépendance JavaScript externe.
 
 Démarrage : extraire l'archive puis ouvrir index.html dans un navigateur.
@@ -6,35 +6,44 @@ Si le navigateur bloque le stockage local depuis un fichier, lancer dans
 le répertoire extrait : python3 -m http.server 8000
 puis ouvrir http://localhost:8000.
 
-Navigation : chronologie, itinéraire schématique, détails, molette pour
-zoomer, flèches du clavier, contemplation et retour à l'œuvre originale.
+VISIONNEUSE
+L'œuvre complète est centrée sans recadrage ni déformation de ses proportions,
+même en paysage ou en portrait. L'interface invite à tourner le téléphone
+lorsque l'orientation de son écran ne correspond pas au format du tableau.
+En paysage sur un écran de téléphone, les commandes passent sur le côté.
+Le bouton Plein écran dissimule les commandes et utilise le plein écran natif
+si le navigateur le permet. Sinon, il propose un mode contemplation dans la page.
+Les explications et les sources sont accessibles avec L'œuvre.
+Les repères sur la toile sont facultatifs, désactivés au départ.
+Navigation : flèches, chronologie, itinéraire, balayage horizontal sur écran
+tactile. Original affiche la reproduction sans aucun effet.
 
-V2 : animation en temps réel, région par région. Le moteur utilise des masques,
-des déplacements continus 2D des pixels et des éléments isolés des reproductions.
-Pas de déformation globale, pas de vidéo. WebGL si disponible, calcul local
-par échantillonnage bilinéaire Canvas 2D sinon.
+ANIMATIONS
+Les animations sont calculées en temps réel, région par région. Le moteur
+combine des masques, des déplacements de pixels et des éléments isolés des
+reproductions. Aucun mouvement global de l'image, pas de vidéo.
+WebGL si disponible, calcul local Canvas 2D sinon.
 
-- Arles : petites ondulations sur le Rhône, scintillement des étoiles et des
-  lampes ; le pointeur modifie légèrement l'eau près de lui.
+- Arles : petites ondulations sur le Rhône, variations des reflets dorés,
+  scintillement indépendant des étoiles et des lampes. Le pointeur agit sur l'eau.
 - Auvers : mouvements distincts dans le blé, zones nuageuses en mouvement,
-  plusieurs corbeaux prélevés dans l'image avec battements et déplacements.
-- Nuenen : petite animation de la flamme, variation lumineuse autour des visages
-  et de la table.
+  quinze corbeaux isolés de la peinture, dont des oiseaux au premier plan,
+  avec battements et déplacements individuels.
+- Nuenen : animation locale de la flamme, variations lumineuses autour des
+  visages et de la table.
 - Paris : clignements brefs, avec paupières reconstruites avec la texture peinte.
-- Saint-Rémy : mouvement de plusieurs fleurs et feuilles, zones ancrées.
+- Saint-Rémy : mouvement de plusieurs fleurs et feuilles avec tiges ancrées.
 
 MODIFICATION
-Le bouton Atelier permet de choisir l'intensité, la durée et les données des
-scènes. Le champ layers permet de désactiver chaque effet (false ou 0) ou de
-changer son intensité (0 à 2, 1 par défaut).
+Atelier : intensité générale, durée, curseurs indépendants par effet et
+configuration avancée JSON. Dans layers, désactiver chaque effet (false ou 0)
+ou modifier son intensité (0 à 2, 1 par défaut).
 Enregistrer localement ou exporter/importer le JSON. Pour modifier durablement
 la version distribuée, éditer scenes.js. Les masques sont définis tableau par
-tableau dans effects.js (coordonnées dans l'aperçu de chaque reproduction).
-Pour une nouvelle œuvre, créer ses propres masques et ses propres effets.
-Les images originales restent disponibles à tout moment. Les animations des
-corbeaux et de la flamme sont des interprétations de l'œuvre, non des reconstitutions
-historiques. Les personnages autres que l'autoportrait ne sont pas articulés.
-Pas de son. Carte schématique.
+tableau dans effects.js. Pour ajouter une œuvre, créer ses propres masques.
+Les images originales restent disponibles à tout moment. Les animations sont
+des interprétations de l'œuvre, non des reconstitutions historiques ou des
+modèles 3D. Pas de son. Carte schématique.
 
 Les images sont des reproductions identifiées comme domaine public ou Open
 Access par les sources indiquées dans l'interface. L'expérience ne reproduit
